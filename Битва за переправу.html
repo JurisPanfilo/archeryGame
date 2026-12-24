@@ -21,7 +21,7 @@ header{align-items:flex-start}
 @media(max-height:650px){.face{width:7.6vh}.report{margin-top:4px;padding-top:3px;line-height:1.25}}
 @media(max-height:480px){.report{font-size:10px}.face{width:8.5vh}.report i{height:4px}section strong,kbd{top:3px}}
 @media(max-width:720px){article{width:34vw;padding:4px}.report{font-size:10px}.face{width:min(14vw,8vh)}section strong,kbd{right:2px;font-size:10px}kbd{right:auto;left:2px}}
-@media(max-width:720px){nav{gap:2px;flex-wrap:wrap;max-width:29vw}nav button,aside{padding:4px}} aside{text-align:center;padding:5px 13px}#stage{font-size:clamp(10px,1vw,14px);color:#ffd681;white-space:nowrap}#levels{margin-top:15px;border-top:1px solid #fff3;padding-top:12px}#levels button{margin:4px;padding:8px 11px}#levels .current{outline:2px solid #fff}#advance{background:#236747}dialog{max-height:93vh}dialog p{margin:12px auto}#timer.urgent{color:#ff8268}
+@media(max-width:720px){nav{gap:2px;flex-wrap:wrap;max-width:29vw}nav button,aside{padding:4px}} aside{text-align:center;padding:5px 13px}nav aside{padding:9px 13px}#stage{font-size:clamp(12px,1.3vw,17px);color:#ffd681;white-space:nowrap}#levels{margin-top:15px;border-top:1px solid #fff3;padding-top:12px}#levels button{margin:4px;padding:8px 11px}#levels .current{outline:2px solid #fff}#advance{background:#236747}dialog{max-height:93vh}dialog p{margin:12px auto}
 @media(max-width:850px){nav{gap:3px}nav button,aside{padding:4px}#stage{font-size:10px}#tip{font-size:11px}}
 
 #siege{position:absolute;left:2%;top:54%;width:clamp(170px,18vw,245px);font-size:clamp(12px,1.05vw,16px);text-align:left;padding:8px 10px}
@@ -234,7 +234,7 @@ section #dragon .face{background-image:url(data:image/png;base64,iVBORw0KGgoAAAA
 @media(orientation:landscape) and (max-height:360px){body:has(#boss:not([hidden])) #tip{display:none!important}}
 </style>
 <button id="demo">Посмотреть разрушение</button><div id="film"><div id="caption"></div><button id="leaveDemo">К игре</button></div><main><aside id="boss" hidden><div class="line"><b id="bossTitle"></b><span id="bossNum"></span></div><i><div id="bossLife"></div></i></aside><header><article><div class="line"><b>Ваша башня</b><span id="hp0"></span></div><i><div id="blue"></div></i><div class="report"><div class="line">Введено в бой <b id="used"></b></div><div class="line">В строю <b id="field"></b></div><div class="line">Потери <b id="lost"></b></div></div></article>
-<nav><button id="zoom" title="Приблизить бой" aria-label="Изменить масштаб">+</button><button id="sound" aria-label="Звук">♫</button><aside><div id="stage"></div><span id="timer"></span></aside><button id="pause" aria-label="Пауза">Ⅱ</button></nav>
+<nav><button id="zoom" title="Приблизить бой" aria-label="Изменить масштаб">+</button><button id="sound" aria-label="Звук">♫</button><aside><div id="stage"></div></aside><button id="pause" aria-label="Пауза">Ⅱ</button></nav>
 <article><div class="line"><b>Противник</b><span id="hp1"></span></div><i><div id="red"></div></i><div class="report"><div class="line">Осталось <strong id="left"></strong></div><i><div id="remaining"></div></i><div class="line">Убито <b id="killed"></b></div><div class="line">В бою / резерв <b id="reserve"></b></div></div></article></header>
 <aside id="enemyGuns" hidden></aside><aside id="siege">
 <div id="slots"><button>1</button><button>2</button></div>
@@ -409,7 +409,7 @@ function setupCampaign(){
  stage[5]=Math.max(1.48,stage[5]*.84)
  }
  plan=level<15?enemyPlan[level]:[[0,3],[1,2],[0,2],[1,3],[2,1],[3,0]][(Math.floor(level/5)+level%5)%6]
- regen=level<6?.77:level<11?.85:level<14?.98:1.02
+ regen=1.05*(level<6?.77:level<11?.85:level<14?.98:1.02)
  if(bossStage){
  stage[3]*=.93
  let strength=1-Math.exp(-level/28)
@@ -453,7 +453,6 @@ function chapterPage(page){
  $('#latest').hidden=page===last;$('#latest').onclick=()=>chapterPage(last)
 }
 
-let limit
 const saveKey='bridge-endless-local-v1'
 let level=0,unlocked=0,armySize,wave,stage
 try{
@@ -466,7 +465,6 @@ function saveWin(){
 }
 function choose(n){if(n<0||n>unlocked)return;level=n;reset()}
 function won(){return hp[1]===0&&hp[0]>0}
-function clockText(seconds){return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')}
 let deployed,losses
 const steel='#9caebf',bright='#daeaf5',leather='#502e22',dark='#242433',skin='#d99562'
 function oval(p,c,x,y,z,w,h,d){
@@ -1258,8 +1256,8 @@ shots=shots.filter(q=>{q.t+=dt*(q.speed??2.7);if(q.v)q.end.copy(q.v.a.position).
 if(q.stone)burst(q.end,'#da9a45');scene.remove(q.a);return false}q.a.position.lerpVectors(q.start,q.end,q.t);q.a.position.y+=Math.sin(Math.PI*q.t)*(q.arc??1.25);q.a.lookAt(q.a.position.clone().add(q.end.clone().sub(q.start)).add(new T.Vector3(0,Math.PI*(q.arc??1.25)*Math.cos(Math.PI*q.t),0)));return true})
 fx=fx.filter(f=>{f.t-=dt;if(f.wave)f.a.scale.setScalar(.3+2.55*(1-f.t/.37));else{f.v.y-=dt*16;f.a.position.addScaledVector(f.v,dt)};if(f.t<=0)scene.remove(f.a);return f.t>0})
 units=units.filter(u=>{if(u.h<=0){if(u===boss){boss.fellAt=elapsed;energy=Math.min(10,energy+3);burst(u.a.position,gold)}losses[u.side]++;scene.remove(u.a)}return u.h>0})
-if(hp.includes(0)||elapsed>=limit){land()
- elapsed=Math.min(elapsed,limit);if(won())saveWin();hud();note(won()?700:95,.8)
+if(hp.includes(0)){land()
+ if(won())saveWin();hud();note(won()?700:95,.8)
  if(hp.includes(0)){displayUnits();finishView(hp[1]===0?1:0);$('#leaveDemo').hidden=true}
  else{state='end';modal()}
 }
@@ -1284,23 +1282,21 @@ $('#remaining').style.width=(armySize-losses[1])*100/armySize+'%'
 $('#killed').textContent=losses[1]
 $('#reserve').textContent=(deployed[1]-losses[1])+' / '+(armySize-deployed[1])
 for(let i of [0,1]){$('#hp'+i).textContent=hp[i];$(i?'#red':'#blue').style.width=100*hp[i]/(i?stage[2]:300)+'%'}
-$('#timer').textContent=clockText(Math.ceil(limit-elapsed))
-$('#timer').classList.toggle('urgent',limit-elapsed<=10)
 $('#stage').textContent='Уровень '+(level+1)+(bossStage?' ♛':'')
 $('#amount').textContent=Math.floor(energy)+' / 10'
 document.querySelectorAll('#meter div').forEach((a,i)=>a.style.width=Math.max(0,Math.min(1,energy-i))*100+'%')
 let king=units.some(u=>!u.side&&u.k===3)
 cards.forEach((b,i)=>b.disabled=energy<stats[i][2]||i===3&&king)
 cards[3].querySelector('small').textContent=king?'Уже в бою':stats[3][1]
-$('#tip').hidden=elapsed>6;$('#tip').textContent=state==='ready'?realms[region][0]+' · '+stage[7]:(bossStage?'Сначала победите босса! Время боя — ':'Разрушьте красную башню за ')+clockText(limit)+'!'
+$('#tip').hidden=elapsed>6;$('#tip').textContent=state==='ready'?realms[region][0]+' · '+stage[7]:(bossStage?'Сначала победите босса!':'Разрушьте красную башню!')
 $('#tip').style.display=flight>=0||elapsed>6?'none':'inline-block'
 }
 let dialog=$('dialog')
 function modal(){
  let end=state==='end',win=end&&won()
- $('h1').textContent=!end?'Пауза':win?(bossStage?'Рубеж взят!':'Победа!'):hp[0]&&hp[1]?'Время вышло':hp[0]===hp[1]?'Ничья':'Поражение'
- let description=!end?(bossStage?'Щит босса вдвое ослабляет стрелы до потери половины здоровья.<br>Победите босса и разрушьте башню за ':'Разрушьте красную башню за ')+clockText(limit)+'.<br>9 — огненный налёт дракона по врагам за 9 энергии.<br>1–4 и 6–8 — бойцы · Z — камера · Пробел — пауза<br>Слева выберите место 1 или 2 и орудие.<br>5 — баллиста или смена цели выбранного орудия.<br>Замена стоит полную цену. Лекарь лечит 14 здоровья каждые 1,55 с.':win?(bossStage?'Новые земли — '+realms[(region+1)%6][0]:'Дальше — '+((level+2)%5===0?'босс '+realms[region][1]:stageFor(level+1)[0])):hp[0]?'Вражеская башня устояла.':'Ваша башня разрушена.'
- $('p').innerHTML='<strong>Уровень '+(level+1)+' · '+stage[0]+'</strong><br>'+description+'<br>Время боя — '+clockText(Math.floor(elapsed))+'<br>Введено в бой — '+deployed[0]+' · Потери — '+losses[0]+'<br>Врагов убито — '+losses[1]+' из '+armySize
+ $('h1').textContent=!end?'Пауза':win?(bossStage?'Рубеж взят!':'Победа!'):hp[0]===hp[1]?'Ничья':'Поражение'
+ let description=!end?(bossStage?'Щит босса вдвое ослабляет стрелы до потери половины здоровья.<br>Победите босса и разрушьте башню.':'Разрушьте красную башню.')+'<br>9 — огненный налёт дракона по врагам за 9 энергии.<br>1–4 и 6–8 — бойцы · Z — камера · Пробел — пауза<br>Слева выберите место 1 или 2 и орудие.<br>5 — баллиста или смена цели выбранного орудия.<br>Замена стоит полную цену. Лекарь лечит 14 здоровья каждые 1,55 с.':win?(bossStage?'Новые земли — '+realms[(region+1)%6][0]:'Дальше — '+((level+2)%5===0?'босс '+realms[region][1]:stageFor(level+1)[0])):hp[0]?'Вражеская башня устояла.':'Ваша башня разрушена.'
+ $('p').innerHTML='<strong>Уровень '+(level+1)+' · '+stage[0]+'</strong><br>'+description+'<br>Введено в бой — '+deployed[0]+' · Потери — '+losses[0]+'<br>Врагов убито — '+losses[1]+' из '+armySize
  $('#resume').hidden=end
  $('#advance').hidden=!win
  $('#advance').textContent='Уровень '+(level+2)+' →'
@@ -1357,7 +1353,7 @@ function landscape(){
  }
  }
 }
-function reset(){land();cleanRuins();$('#leaveDemo').hidden=false;limit=Math.min(120,60+3*level);setupCampaign();landscape();dialog.close();shopping=true;selected=enemyOrder=0;for(let team of mounts)for(let m of team)m.clear();focus=0;closeUp=false;zoom=1;$("#zoom").textContent="+";$("#zoom").title="Приблизить бой";for(let obj of [...units,...shots,...fx])scene.remove(obj.a);units=[];fx=[];shots=[];deployed=[0,0];losses=[0,0];wave=0;hp=[300,stage[2]];energy=bossStage?9:7;ai=bossStage?2:stage[4];elapsed=0;aiWait=bossStage?5:stage[5];next=stage[6][0];defense=[0,0];state='ready';spawn(0,0,true);if(bossStage){spawn(1,7,true);boss=units.at(-1)}else spawn(1,0,true);units.forEach(u=>pose(u,false,0));hud();document.body.classList.toggle("late",level>=8);resize()}
+function reset(){land();cleanRuins();$('#leaveDemo').hidden=false;setupCampaign();landscape();dialog.close();shopping=true;selected=enemyOrder=0;for(let team of mounts)for(let m of team)m.clear();focus=0;closeUp=false;zoom=1;$("#zoom").textContent="+";$("#zoom").title="Приблизить бой";for(let obj of [...units,...shots,...fx])scene.remove(obj.a);units=[];fx=[];shots=[];deployed=[0,0];losses=[0,0];wave=0;hp=[300,stage[2]];energy=bossStage?9:7;ai=bossStage?2:stage[4];elapsed=0;aiWait=bossStage?5:stage[5];next=stage[6][0];defense=[0,0];state='ready';spawn(0,0,true);if(bossStage){spawn(1,7,true);boss=units.at(-1)}else spawn(1,0,true);units.forEach(u=>pose(u,false,0));hud();document.body.classList.toggle("late",level>=8);resize()}
 $('#sound').onclick=()=>{mute=!mute;$('#sound').textContent=mute?'×♫':'♫'}
 $('#pause').onclick=$('#resume').onclick=pause;$('#again').onclick=reset
 dialog.oncancel=e=>{e.preventDefault();pause()}
