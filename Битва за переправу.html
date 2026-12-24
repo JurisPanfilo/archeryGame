@@ -86,6 +86,112 @@ kbd{left:3px;right:auto}
 @media(max-width:1000px),(max-height:550px){#siege{width:211px;padding:4px;top:auto;bottom:30%}#siege,#enemyGuns{font-size:11px}#siege #arsenal button{font-size:10px}.gunArt{width:24px}#tip{max-width:40%}}
 @media(max-height:480px),(max-width:760px){#siege{width:183px;bottom:32%}#siege #arsenal button{font-size:9px}#siege .gunArt{width:21px}#siege #arsenal{gap:2px}#siege #slots{margin-bottom:1px}#siege .line{display:none}#siege:has(#swap:not([hidden])) .line{display:flex}#enemyGuns{font-size:10px}#tip{max-width:38%}}
 @media(orientation:portrait){#siege,#enemyGuns{top:auto;bottom:calc(50% + 10vw)}#enemyGuns{max-width:43vw}#tip{max-width:95%}}
+
+/* Phone controls stay outside the battlefield. */
+@media (hover:none){button:enabled:hover{transform:none;filter:none}button:enabled:active{transform:scale(.97)}}
+@media (orientation:portrait){
+ main{padding:1.2dvh 0 1.8dvh}
+ header{width:97%;gap:3px}
+ header article{width:34%;padding:5px;font-size:clamp(10px,2.7vw,14px)}
+ header .report{margin-top:4px;padding-top:3px;font-size:clamp(9px,2.55vw,13px);line-height:1.4}
+ header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:31vw}
+ nav aside{grid-area:1/1/2/4;padding:2px}
+ nav button{min-width:0;width:9vw;height:34px;padding:0}
+ #stage{font-size:11px}
+ #siege,#enemyGuns{top:calc(1.2dvh + var(--head,110px) + 10px);bottom:auto}
+ #siege{width:min(60vw,280px);left:1.5%;padding:5px;font-size:clamp(10px,2.8vw,14px)}
+ #enemyGuns{right:1.5%;max-width:36vw;font-size:clamp(9px,2.6vw,13px);padding:4px}
+ #siege .line{display:flex}
+ #siege #slots button,#siege #targets button,#siege #swap{min-height:32px}
+ #siege #arsenal button{font-size:clamp(9px,2.54vw,13px);min-height:38px;justify-content:start}
+ #siege .gunArt,#enemyGuns .gunArt{width:clamp(22px,6.6vw,40px)}
+ #siege #slots{margin-bottom:4px}
+ #arsenal{gap:4px;margin-top:3px}
+ footer{width:97%}
+ section{gap:5px}
+ section button{padding:3px 1px;font-size:clamp(10px,2.8vw,15px)}
+ .face{width:min(11vw,6.1dvh)}
+ .panel{width:100%;margin-bottom:7px;padding:5px 8px}
+ #tip{max-width:97%;margin-bottom:6px;padding:4px 10px}
+}
+@media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (max-width:1000px){
+ main{padding:1.4dvh 0 2dvh}
+ header{width:98%}
+ header article{padding:4px 7px;font-size:11px;width:29vw}
+ header article i{height:6px;margin-top:3px}
+ header .report{font-size:10px;line-height:1.16;margin-top:3px;padding-top:2px}
+ header .report i{height:4px;margin-top:1px}
+ nav{max-width:none;gap:4px}
+ nav button{height:36px;width:36px;padding:0}
+ nav aside{padding:2px 6px}
+ #siege{top:calc(1.4dvh + var(--head,84px) + 9px);bottom:auto;left:1%;width:clamp(144px,21vw,183px);padding:4px;font-size:11px}
+ #siege #slots button,#siege #targets button{min-height:30px;font-size:10px;padding:1px}
+ #siege .line{display:flex}
+ #siege:has(#swap[hidden]) .line{display:none}
+ #siege #swap{min-height:26px;font-size:10px}
+ #siege #arsenal button{flex-direction:column;justify-content:center;gap:1px;text-align:center;min-height:44px;font-size:10px;padding:2px}
+ #siege #arsenal button br{display:none}
+ #siege #arsenal button strong{margin-left:2px}
+ #siege .gunArt{width:clamp(24px,6.7dvh,34px)}
+ #siegeLabel{font-size:10px}
+ #enemyGuns{right:1%;top:calc(1.4dvh + var(--head,84px) + 9px);bottom:auto;padding:3px;font-size:10px;max-width:17vw}
+ #enemyGuns .gunArt{width:19px}
+ #enemyGuns div{gap:3px}
+ #tip{max-width:52%;margin-bottom:4px;padding:3px 7px;font-size:10px}
+ footer{width:98%}
+ .panel{padding:3px 6px;width:64%;margin-bottom:6px;font-size:11px}
+ section button{padding:2px 0;font-size:clamp(9px,1.37vw,13px)}
+ section strong{position:absolute;top:2px;font-size:10px}
+ kbd,small{display:none}
+ .face{width:clamp(24px,8.5dvh,48px)}
+}
+@media (orientation:landscape) and (max-height:360px){
+ #siege #arsenal button{min-height:36px;font-size:9px}
+ #siege .gunArt{width:20px}
+ #siege #slots button{min-height:26px}
+ header .report{font-size:9px}
+ #tip{position:absolute;top:16%;left:33%;width:34%;max-width:none}
+}
+
+html,body{height:100%;width:100%;overflow:hidden}
+@media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (max-width:1000px){
+ #siege #arsenal button{font-size:clamp(9px,1.15vw,11px);position:relative}
+ #siege #arsenal button strong{position:absolute;top:2px;right:2px;padding:1px;background:#0b1524ce;border-radius:4px}
+ #siege #slots button{white-space:nowrap;font-size:clamp(9px,1.15vw,11px)}
+ #siege .gunArt{margin-right:12px}
+ #siege #slots{margin-bottom:2px}
+ #siege #arsenal{gap:3px;margin-top:3px}
+ #enemyGuns{width:min(17vw,115px)}
+ #enemyGuns div{margin:2px 0}
+ #enemyGuns .gunArt{width:18px}
+}
+@media (orientation:landscape) and (max-height:360px){
+ #tip{top:calc(1.4dvh + 40px);padding:2px}
+ #siege #slots button{font-size:9px}
+}
+@media (orientation:portrait) and (max-height:620px){
+ #siege:has(#swap[hidden]) .line{display:none}
+ #siege #arsenal button{min-height:32px}
+ #siege #slots button{min-height:27px}
+ #tip{font-size:10px;padding:2px 7px}
+}
+
+@media (orientation:portrait) and (max-height:620px){
+ header article{padding:3px;font-size:9px}
+ header article .line{gap:1px;white-space:nowrap}
+ header article .report{font-size:8.7px;line-height:1.24}
+ header nav{gap:2px}
+ header nav button{height:30px}
+ #siege{padding:3px}
+ #siege #swap{min-height:22px}
+ #siege #slots{margin-bottom:2px}
+ #siege #arsenal button{padding:1px}
+}
+@media (orientation:landscape) and (max-height:360px){
+ .panel{width:53%;margin-left:28%}
+ #siege #slots button{min-height:23px}
+ #siege #swap{min-height:21px}
+}
 </style>
 <main><header><article><div class="line"><b>Ваша башня</b><span id="hp0"></span></div><i><div id="blue"></div></i><div class="report"><div class="line">Введено в бой <b id="used"></b></div><div class="line">В строю <b id="field"></b></div><div class="line">Потери <b id="lost"></b></div></div></article>
 <nav><button id="zoom" title="Приблизить бой" aria-label="Изменить масштаб">+</button><button id="sound" aria-label="Звук">♫</button><aside><div id="stage"></div><span id="timer"></span></aside><button id="pause" aria-label="Пауза">Ⅱ</button></nav>
@@ -134,7 +240,20 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 const $=s=>document.querySelector(s),T=THREE,scene=new T.Scene(),camera=new T.OrthographicCamera(-16,16,10,-10,.1,150),renderer=new T.WebGLRenderer({antialias:true});
 document.body.prepend(renderer.domElement);renderer.setPixelRatio(Math.min(1.75,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 scene.background=new T.Color(0xa6dbed);scene.fog=new T.FogExp2(0xc0e1e2,.006);
-function resize(){let w=Math.max(32,17.8*innerWidth/innerHeight),h=w*innerHeight/innerWidth;Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});camera.position.set(0,27,42);camera.lookAt(0,0,1.5);camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
+function resize(){
+const W=document.documentElement.clientWidth,H=document.documentElement.clientHeight,portrait=H>=W,rail=!portrait&&(H<=600||W<=1000)
+document.documentElement.style.setProperty('--head',Math.ceil($('header').getBoundingClientRect().height)+'px')
+const left=rail?$('#siege').getBoundingClientRect().right+5:0,right=rail&&levelForView()?Math.min(.17*W,115)+.01*W:0
+let w=Math.max(32*W/(W-left-right),17.8*W/H),h=w*H/W
+let dx=(left-right)*w/(2*W),dy=0
+if(rail)dy=Math.max(0,($("header").getBoundingClientRect().bottom+7-H/2)*h/H+6.35)
+if(portrait){
+ const top=$('#siege').getBoundingClientRect().top+Math.min(153,H*.23)
+ const bottom=$('.panel').getBoundingClientRect().top-38
+ dy=Math.max(0,(top+bottom)/2-H/2+1.9*W/w)*h/H
+}
+Object.assign(camera,{left:-w/2-dx,right:w/2-dx,top:h/2+dy,bottom:-h/2+dy});camera.position.set(0,27,42);camera.lookAt(0,0,1.5);camera.updateProjectionMatrix();renderer.setSize(W,H,false)}
+function levelForView(){return document.body.classList.contains('late')}
 onresize=resize;resize()
 scene.add(new T.HemisphereLight(0xfffaff,0xb7bdcb,1.72));let sun=new T.DirectionalLight(0xffedc4,2.25);sun.position.set(-12,23,9);scene.add(sun);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:21,bottom:-21});sun.shadow.normalBias=.025;
 let seed=513;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -742,7 +861,7 @@ function season(){
  const palette=level>=11?['#d8e9f2','#2a525a','#518188','#e6f4ff','#92bfc9','#abcbdb','#448ebd','#bef0ff','#bfae9a','#b4a28d','#e4d6c6']:level>=6?['#cb9a42','#713830','#bd5126','#ed8831','#c94427','#9b6b27','#238795','#89d6da','#e5b472','#c88b55','#ffdc99']:colors
  colors.forEach((key,i)=>{if(mats[key])mats[key].color.set(palette[i])})
 }
-function reset(){limit=60+3*level;season();dialog.close();shopping=true;selected=enemyOrder=0;for(let team of mounts)for(let m of team)m.clear();focus=0;closeUp=false;zoom=1;$("#zoom").textContent="+";$("#zoom").title="Приблизить бой";for(let obj of [...units,...shots,...fx])scene.remove(obj.a);units=[];fx=[];shots=[];deployed=[0,0];losses=[0,0];stage=stages[level];armySize=stage[1];wave=0;hp=[300,stage[2]];energy=level>=11?9:level>=6?8:7;ai=stage[4];elapsed=0;aiWait=stage[5];next=stage[6][0];defense=[0,0];state='ready';spawn(0,0,true);spawn(1,0,true);units.forEach(u=>pose(u,false,0));hud()}
+function reset(){limit=60+3*level;season();dialog.close();shopping=true;selected=enemyOrder=0;for(let team of mounts)for(let m of team)m.clear();focus=0;closeUp=false;zoom=1;$("#zoom").textContent="+";$("#zoom").title="Приблизить бой";for(let obj of [...units,...shots,...fx])scene.remove(obj.a);units=[];fx=[];shots=[];deployed=[0,0];losses=[0,0];stage=stages[level];armySize=stage[1];wave=0;hp=[300,stage[2]];energy=level>=11?9:level>=6?8:7;ai=stage[4];elapsed=0;aiWait=stage[5];next=stage[6][0];defense=[0,0];state='ready';spawn(0,0,true);spawn(1,0,true);units.forEach(u=>pose(u,false,0));hud();document.body.classList.toggle("late",level>=8);resize()}
 $('#sound').onclick=()=>{mute=!mute;$('#sound').textContent=mute?'×♫':'♫'}
 $('#pause').onclick=$('#resume').onclick=pause;$('#again').onclick=reset
 dialog.oncancel=e=>{e.preventDefault();pause()}
